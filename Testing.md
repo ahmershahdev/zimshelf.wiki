@@ -11,6 +11,6 @@ The Docker Compose suite runs four isolated user journeys. The reader uses the a
 
 Run `docker compose build reader`, then run `docker compose up --no-build`. The coverage service starts after all four journeys succeed. To begin with a new coverage store, set `ZIMSHELF_QA_BUILD_VOLUME` to a fresh Docker volume name before starting Compose.
 
-Use `cmake -S . -B build -DZIMSHELF_BUILD_TESTS=ON -DZIMSHELF_COVERAGE=ON`, `cmake --build build`, and `ctest --test-dir build --output-on-failure` to run the checks directly on Linux. Run `gcovr --root . --filter src/ --txt build --print-summary` for the C++ line and branch report. QML, HTML and platform code have separate verification paths and are outside the GCC coverage report.
+Use `cmake -S . -B build -DZIMSHELF_BUILD_TESTS=ON -DZIMSHELF_COVERAGE=ON`, `cmake --build build`, and `ctest --test-dir build --output-on-failure` to run the checks directly on Linux. Run `python3 tests/coverage_report.py . build` for the C++ line and branch report. QML, HTML and platform code have separate verification paths and are outside the GCC coverage report.
 
 The downloader journey uses a local HTTPS fixture with byte-range support. The Compose test containers have no external network access.
